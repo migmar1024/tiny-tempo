@@ -1,0 +1,23 @@
+:root { --bg:#f6f6fb; --card:#fff; --text:#1c1c28; --muted:#5d6075; --accent:#6a78c8; }
+@media (prefers-color-scheme: dark) { :root { --bg:#14152a; --card:#1e2040; --text:#ececf5; --muted:#a8abc4; --accent:#9aa6e6; } }
+body { margin:0; background:var(--bg); color:var(--text); font:17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+main { max-width:680px; margin:0 auto; padding:40px 16px 32px; }
+header { display:flex; align-items:center; gap:14px; margin-bottom:24px; }
+header img { width:56px; height:56px; border-radius:13px; }
+h1 { font-size:28px; margin:0; }
+.sub { color:var(--muted); margin:2px 0 0; font-size:15px; }
+section { background:var(--card); border-radius:16px; padding:18px 20px; margin:14px 0; }
+h2 { font-size:18px; margin:0 0 6px; color:var(--accent); }
+h3 { font-size:16px; margin:14px 0 2px; }
+p, li { margin:6px 0; }
+ul { padding-left:20px; margin:6px 0; }
+a { color:var(--accent); }
+.note { color:var(--muted); font-size:15px; }
+nav { max-width:680px; margin:0 auto; padding:16px 16px 0; display:flex; gap:18px; font-size:15px; }
+nav a { text-decoration:none; }
+nav .home { font-weight:600; color:var(--text); margin-right:auto; }
+footer { max-width:680px; margin:0 auto; padding:0 16px 48px; color:var(--muted); font-size:14px; }
+.app { display:flex; gap:16px; align-items:flex-start; }
+.app img { width:72px; height:72px; border-radius:16px; flex:none; }
+.app h2 { color:var(--text); font-size:20px; }
+.links { display:flex; gap:16px; flex-wrap:wrap; margin-top:8px; font-size:15px; }
