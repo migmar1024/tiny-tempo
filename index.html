@@ -289,7 +289,7 @@ footer{background:var(--butter);padding:36px 24px;text-align:center;font-weight:
       <p class="err" id="err" role="alert"></p>
       <button class="pill coral" id="go" type="submit">Join the tester list</button>
       <p class="small">We only use your email for Tiny Tempo testing and updates, and we never sell it. See the <a href="privacy.html#testers">privacy policy</a>.</p>
-      <div class="done" role="status"><h3 id="doneh">You're on the list</h3><p id="donep">Check your email and tap the link to confirm. Then watch your inbox in January for your TestFlight invite. In the meantime, the free log is yours to print.</p></div>
+      <div class="done" role="status"><h3 id="doneh">You're on the list</h3><p id="donep">Thanks for signing up. Watch your inbox in January for your TestFlight invite. In the meantime, the free log is yours to print.</p></div>
     </form>
   </div>
 </section>
@@ -321,10 +321,11 @@ footer{background:var(--butter);padding:36px 24px;text-align:center;font-weight:
 <footer>© 2026 Gray Rhode LLC, small, careful apps for families · <a href="mailto:support@grayrhode.com">support@grayrhode.com</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></footer>
 <script>
 {
-// Kit form "Tiny Tempo testers". Sign-ups are only sent from grayrhode.com itself;
-// anywhere else (a local copy or a preview) the form checks the fields but saves and sends nothing.
-const KIT_FORM='https://app.kit.com/forms/10334650/subscriptions';
-const FORM_ENDPOINT=/(^|\.)grayrhode\.com$/.test(location.hostname)?KIT_FORM:'';
+// Formspree form "Tiny Tempo testers": each sign-up is emailed to support@grayrhode.com.
+// Sign-ups are only sent from grayrhode.com itself; anywhere else (a local copy or a preview)
+// the form checks the fields but saves and sends nothing.
+const FORMSPREE_ID='mbgyynvz';
+const FORM_ENDPOINT=/(^|\.)grayrhode\.com$/.test(location.hostname)?'https://formspree.io/f/'+FORMSPREE_ID:'';
 
 const $=id=>document.getElementById(id);
 const f=$('f'),err=$('err'),go=$('go');
@@ -343,14 +344,16 @@ f.addEventListener('submit',async e=>{
  }
  go.disabled=true;go.textContent='Sending…';
  try{
-  // Send only what Kit needs. The iPhone and consent boxes are checked above and not stored.
+  // Send only what we need. The iPhone and consent boxes are checked above and not stored.
   const d=new FormData();
-  d.append('email_address',em);
-  const fn=$('first').value.trim(); if(fn)d.append('fields[first_name]',fn);
-  const ag=$('age').value; if(ag)d.append('fields[baby_age]',ag);
+  d.append('email',em);
+  const fn=$('first').value.trim(); if(fn)d.append('first_name',fn);
+  const ag=$('age').value; if(ag)d.append('baby_age',ag);
+  d.append('_subject','Tiny Tempo tester sign-up');
+  d.append('_gotcha',$('website').value);
   const r=await fetch(FORM_ENDPOINT,{method:'POST',body:d,headers:{Accept:'application/json'}});
   const j=await r.json().catch(()=>({}));
-  if(!r.ok||j.status!=='success')throw new Error(r.status);
+  if(!r.ok||j.ok!==true)throw new Error(r.status);
   f.classList.add('sent');
  }catch(x){err.textContent='That didn’t go through. Please try again, or email support@grayrhode.com.'}
  finally{go.disabled=false;go.textContent='Join the tester list'}
