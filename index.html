@@ -35,8 +35,12 @@ p{margin:0}
 .coral{background:var(--coral)}
 .inkb{background:var(--ink);color:#fff}.inkb:hover{color:#fff}
 .card{border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink)}
-.phone{border:4px solid var(--ink);border-radius:38px;background:var(--ink);padding:8px;box-shadow:8px 8px 0 var(--ink)}
-.phone img{width:100%;border-radius:30px}
+/* iPhone: rounded case, metal edge, thin black bezel, Dynamic Island, side buttons */
+.phone{position:relative;border:4px solid var(--ink);border-radius:17%/7.8%;background:#000;padding:4.2%;box-shadow:inset 0 0 0 3px #8A87A3,8px 8px 0 var(--ink)}
+.phone img{width:100%;border-radius:13.5%/6.2%}
+.phone::before{content:"";position:absolute;top:5.6%;left:50%;width:29%;height:3.1%;transform:translateX(-50%);background:#000;border-radius:99px}
+.phone::after{content:"";position:absolute;left:-9px;top:17%;width:5px;height:21%;border-radius:3px 0 0 3px;background:linear-gradient(var(--ink) 0 18%,transparent 18% 30%,var(--ink) 30% 62%,transparent 62% 70%,var(--ink) 70%)}
+.phone i{position:absolute;right:-9px;top:26%;width:5px;height:12%;border-radius:0 3px 3px 0;background:var(--ink)}
 .sticker{position:absolute;border-radius:99px;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;text-align:center;font:700 17px/1.1 Fredoka,sans-serif}
 
 /* top */
@@ -70,7 +74,7 @@ nav .pill{min-height:46px;padding:0 22px}
 
 /* benefits */
 .cards{display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
-.cards .card{flex:1 1 300px;max-width:370px;padding:30px;display:flex;flex-direction:column;gap:10px}
+.cards .card{flex:1 1 240px;max-width:280px;padding:30px;display:flex;flex-direction:column;gap:10px}
 .cards h3{font-weight:600;font-size:24px}
 
 /* tracklist */
@@ -79,7 +83,23 @@ nav .pill{min-height:46px;padding:0 22px}
 .track .n{font:700 15px Fredoka,sans-serif}
 .track h3{font-weight:600;font-size:22px;line-height:1.15}
 .track p{font-size:16px}
-.watch{border-radius:46px;padding:14px 12px}.watch img{border-radius:24px}
+/* Apple Watch: band behind a rounded case, black screen, Digital Crown and side button */
+.dev{aspect-ratio:1/2.034;display:flex;align-items:center;justify-content:center;position:relative;isolation:isolate}
+.dev .band{position:absolute;z-index:0;top:-4px;bottom:-4px;left:21%;right:21%;background:var(--lilac);border:4px solid var(--ink);border-radius:30px}
+.dev .band::before,.dev .band::after{content:"";position:absolute;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:99px;background:var(--ink);top:12%}
+.dev .band::after{top:auto;bottom:12%}
+.aw{position:relative;z-index:1;width:88%;aspect-ratio:416/496;background:#000;border:4px solid var(--ink);border-radius:26%/22%;padding:6%;box-shadow:inset 0 0 0 3px #8A87A3,8px 8px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+.aw .scr{width:100%;height:100%;border-radius:19%/16%;overflow:hidden;background:#000;display:flex;align-items:center;justify-content:center}
+.aw img{width:91%}
+.aw .crown{position:absolute;right:-13px;top:24%;width:9px;height:17%;border-radius:0 4px 4px 0;background:var(--ink)}
+.aw .side{position:absolute;right:-9px;top:52%;width:5px;height:20%;border-radius:0 3px 3px 0;background:var(--ink)}
+
+/* privacy band */
+.privacy{display:flex;flex-wrap:wrap;gap:40px;align-items:center;justify-content:center}
+.privacy .lock{flex:none;width:120px;height:120px;border-radius:99px;background:#fff;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink);display:flex;align-items:center;justify-content:center}
+.privacy .copy{flex:1 1 420px;max-width:640px}
+.chips{display:flex;flex-wrap:wrap;gap:12px}
+.chips span{border:3px solid var(--ink);border-radius:999px;background:#fff;padding:8px 18px;font:600 17px Fredoka,sans-serif}
 
 /* quote */
 .quote{max-width:900px;margin:0 auto;display:flex;flex-direction:column;gap:24px;align-items:center;text-align:center}
@@ -159,7 +179,7 @@ footer{background:var(--butter);padding:36px 24px;text-align:center;font-weight:
     <p class="fine">Free PDF, no email needed · Testing opens in January</p>
   </div>
   <div class="art">
-    <div class="phone"><img src="shots/home.jpg" alt="Tiny Tempo's Today screen, with the next nap expected 11:45 AM to 12:15 PM" width="660" height="1434"></div>
+    <div class="phone"><i></i><img src="shots/home.jpg" alt="Tiny Tempo's Today screen, with the next nap expected 11:45 AM to 12:15 PM" width="660" height="1434"></div>
     <div class="sticker" aria-hidden="true">Next nap,<br>on cue</div>
   </div>
 </section>
@@ -203,7 +223,6 @@ footer{background:var(--butter);padding:36px 24px;text-align:center;font-weight:
       <div class="card" style="background:#C9D3FF"><h3>Seeing the whole day</h3><p>Not just the next nap: what already happened, and roughly how the rest of the day and bedtime will go.</p></div>
       <div class="card" style="background:#C6F1D8"><h3>Keeping each other posted</h3><p>Whoever is up with the baby logs it, and the other sees it. Nobody has to ask when the baby last ate.</p></div>
       <div class="card" style="background:#FFD0BE"><h3>Hands full of baby</h3><p>Start a nap or time a feed from Apple Watch, half asleep at 3 AM.</p></div>
-      <div class="card" style="background:var(--lilac)"><h3>Worrying about your data</h3><p>No accounts, no ads, no tracking. Your logs stay on your devices and in your own iCloud.</p></div>
     </div>
   </div>
 </section>
@@ -216,11 +235,11 @@ footer{background:var(--butter);padding:36px 24px;text-align:center;font-weight:
       <p class="lede" style="max-width:560px">Five small things Tiny Tempo does all day, so your day has a little more rhythm.</p>
     </div>
     <div class="tracks">
-      <div class="track"><div class="phone"><img src="shots/log-nap.jpg" alt="A nap in progress in Tiny Tempo, likely up around 12:10 PM" width="660" height="1434" loading="lazy"></div><span class="n">Track 1</span><h3>Log it as it happens</h3><p>Tap Start nap when they drift off and again when they wake. Feeds work the same way.</p></div>
-      <div class="track"><div class="phone"><img src="shots/today.jpg" alt="Today's rhythm, with logged sleep and feeds and the rest of the day predicted" width="660" height="1434" loading="lazy"></div><span class="n">Track 2</span><h3>See the rest of the day</h3><p>What already happened, and what's likely next, right up to bedtime.</p></div>
-      <div class="track"><div class="phone"><img src="shots/next-nap.jpg" alt="The Nap 2 is on cue sheet, comparing the typical wake window for age with the baby's recent average" width="660" height="1434" loading="lazy"></div><span class="n">Track 3</span><h3>Learns your baby</h3><p>Tap any estimate to see what's typical for their age and what your baby usually does.</p></div>
-      <div class="track"><div class="phone"><img src="shots/partner.jpg" alt="Tiny Tempo settings with the option to start a Duet with your partner" width="660" height="1434" loading="lazy"></div><span class="n">Track 4</span><h3>A duet with your partner</h3><p>Share one baby through iCloud: the same history, schedule and cues on both phones.</p></div>
-      <div class="track"><div class="phone watch"><img src="shots/watch.jpg" alt="A feed timer on Apple Watch, timing the left side" width="416" height="452" loading="lazy"></div><span class="n">Track 5</span><h3>Hands full? Use your wrist</h3><p>Time a feed from Apple Watch, left or right side, without finding your phone.</p></div>
+      <div class="track"><div class="phone"><i></i><img src="shots/log-nap.jpg" alt="A nap in progress in Tiny Tempo, likely up around 12:10 PM" width="660" height="1434" loading="lazy"></div><span class="n">Track 1</span><h3>Log it as it happens</h3><p>Tap Start nap when they drift off and again when they wake. Feeds work the same way.</p></div>
+      <div class="track"><div class="phone"><i></i><img src="shots/today.jpg" alt="Today's rhythm, with logged sleep and feeds and the rest of the day predicted" width="660" height="1434" loading="lazy"></div><span class="n">Track 2</span><h3>See the rest of the day</h3><p>What already happened, and what's likely next, right up to bedtime.</p></div>
+      <div class="track"><div class="phone"><i></i><img src="shots/next-nap.jpg" alt="The Nap 2 is on cue sheet, comparing the typical wake window for age with the baby's recent average" width="660" height="1434" loading="lazy"></div><span class="n">Track 3</span><h3>Learns your baby</h3><p>Tap any estimate to see what's typical for their age and what your baby usually does.</p></div>
+      <div class="track"><div class="phone"><i></i><img src="shots/partner.jpg" alt="Tiny Tempo settings with the option to start a Duet with your partner" width="660" height="1434" loading="lazy"></div><span class="n">Track 4</span><h3>A duet with your partner</h3><p>Share one baby through iCloud: the same history, schedule and cues on both phones.</p></div>
+      <div class="track"><div class="dev"><span class="band" aria-hidden="true"></span><div class="aw"><div class="scr"><img src="shots/watch.jpg" alt="A feed timer on Apple Watch, timing the left side" width="416" height="452" loading="lazy"></div><i class="crown"></i><i class="side"></i></div></div><span class="n">Track 5</span><h3>Hands full? Use your wrist</h3><p>Time a feed from Apple Watch, left or right side, without finding your phone.</p></div>
     </div>
   </div>
 </section>
@@ -283,6 +302,18 @@ footer{background:var(--butter);padding:36px 24px;text-align:center;font-weight:
     <details><summary>What is TestFlight?</summary><p>It's Apple's app for trying apps before they're in the App Store. Your invite email has a link that walks you through it.</p></details>
     <details><summary>Does Tiny Tempo work without an Apple Watch?</summary><p>Yes. The watch is optional. Everything works from your iPhone.</p></details>
     <p class="small" style="margin-top:28px">The log and Tiny Tempo are tracking aids, not medical advice. If you're worried about your baby, call your pediatrician, or your local emergency number in an emergency.</p>
+  </div>
+</section>
+
+<section class="band" id="data" style="background:#C9D3FF">
+  <div class="wrap privacy">
+    <div class="lock" aria-hidden="true"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="#1E1B3A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/><circle cx="12" cy="15.5" r="1.3" fill="#1E1B3A"/></svg></div>
+    <div class="copy stack">
+      <h2>Worrying about your data? Don't.</h2>
+      <p class="lede">Your baby's logs stay on your devices and in your own iCloud. We can't see them.</p>
+      <div class="chips"><span>No accounts</span><span>No ads</span><span>No tracking</span></div>
+      <p>Read the details in our <a href="privacy.html">privacy policy</a>.</p>
+    </div>
   </div>
 </section>
 </main>
