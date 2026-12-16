@@ -11,26 +11,50 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap">
 <link rel="stylesheet" href="style.css">
 <style>
-.log{max-width:1100px;margin:0 auto;padding:24px 24px 72px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:56px}
-.paper{flex:0 1 380px;position:relative}
+body{background:#fff}
+main.fl{max-width:1100px;margin:0 auto;padding:12px 24px 72px;display:flex;flex-direction:column;gap:24px}
+.box{background:#fff;border:3px solid var(--ink);border-radius:28px;box-shadow:6px 6px 0 var(--ink);padding:26px 28px;margin:0}
+.hdr{background:var(--butter);box-shadow:8px 8px 0 var(--ink);display:flex;flex-wrap:wrap;gap:20px 32px;align-items:flex-end;justify-content:space-between;padding:32px 34px}
+.hdr .kick{font:800 13px Nunito,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--blue)}
+.hdr .sub{max-width:560px}
+.hdr .copy{flex:1 1 440px}
+.hdr .art{flex:0 1 240px;align-self:stretch;justify-content:space-between;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.facts{display:flex;flex-wrap:wrap;gap:12px}
+.facts span{border:3px solid var(--ink);border-radius:99px;padding:6px 18px;font-weight:800;font-size:15px;background:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:40px 32px;align-items:center}
+.paper{position:relative;max-width:400px;margin:0 auto;width:100%}
 .paper img{display:block;width:100%;height:auto;border:3px solid var(--ink);border-radius:12px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-3deg)}
-.sticker{position:absolute;bottom:-24px;right:-18px;width:104px;height:104px;border-radius:99px;background:var(--mint);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;font:700 26px Fredoka,sans-serif;transform:rotate(10deg)}
-.log .copy{flex:1 1 380px;max-width:540px}
-.log .copy h1{margin-bottom:14px}
-.big{min-height:56px;padding:0 30px;background:var(--blue);color:#fff;margin:10px 0 6px;font-size:18px;text-decoration:none}
+.sticker{position:absolute;bottom:-22px;right:-14px;width:100px;height:100px;border-radius:99px;background:var(--mint);border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);display:flex;align-items:center;justify-content:center;font:700 26px Fredoka,sans-serif;transform:rotate(10deg)}
+.dl h2{font-size:30px}
+.big{min-height:56px;padding:0 30px;background:var(--blue);color:#fff;margin:12px 0 4px;font-size:18px;text-decoration:none}
 .big:hover{color:#fff}
-.fine{font-size:15px;font-weight:700;margin:6px 0 0}
-.inside{max-width:1100px;margin:0 auto;padding:0 24px 80px;display:flex;flex-wrap:wrap;justify-content:center;gap:24px}
-.inside section{flex:1 1 280px;max-width:340px;margin:0}
-.inside section:nth-of-type(1){background:#FFE9A8}
-.inside section:nth-of-type(2){background:#C6F1D8}
-.inside section:nth-of-type(3){background:#C9D3FF}
-.inside h2{font-size:24px}
-.cta{background:var(--ink);color:#fff;padding:72px 24px;text-align:center}
-.cta h2{color:var(--butter);font-size:clamp(30px,4.5vw,44px);margin:0 0 10px}
-.cta p{max-width:560px;margin:0 auto 22px;font-size:18px}
-.cta .pill{text-decoration:none;min-height:52px;padding:0 28px}
-.small{max-width:760px;margin:0 auto;padding:36px 24px;font-size:15px;text-align:center}
+.fine{font-size:15px;font-weight:700;opacity:.8}
+.sect{font-size:30px;margin:12px 0 0}
+.cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:24px}
+.cards3 .box{padding:22px 22px 24px;display:flex;flex-direction:column;gap:12px}
+.cards3 h3{margin:0;font-size:22px;display:flex;align-items:center;gap:8px}
+.cards3 p{margin:0;font-size:16px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;font-weight:800}
+.key span{display:flex;align-items:center;gap:5px}
+.key i{width:22px;height:10px;border-radius:6px;border:2px solid var(--ink)}
+.key b{color:#179A66;font-size:16px;line-height:1}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:2px solid var(--ink);border-radius:99px;padding:1px 12px;font-weight:800;font-size:14px}
+.rows i{display:block;border-bottom:1.5px solid rgba(30,27,58,.2);height:22px}
+.rows i:first-child{border-bottom:2.5px solid var(--ink)}
+.wk{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.dayp{flex:none;border:2px solid var(--ink);border-radius:99px;background:var(--butter);font:600 13px Fredoka,sans-serif;padding:1px 9px}
+.looks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.look{background:#FFFBEA;border:3px solid var(--ink);border-radius:22px;padding:18px 20px;margin:0}
+.look h3{margin:0;font-size:19px;display:flex;align-items:center;gap:8px}
+.look p{margin:6px 0 0;font-size:15.5px}
+.ctab{background:var(--ink);color:#fff;border-radius:28px;box-shadow:8px 8px 0 var(--butter);padding:34px 36px;display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center;justify-content:space-between;margin-top:12px}
+.ctab h2{color:var(--butter);font-size:clamp(28px,4vw,38px);margin:0 0 6px}
+.ctab p{margin:0;max-width:560px;font-size:17px}
+.ctab .pill{background:var(--butter);border-color:#fff;box-shadow:none;text-decoration:none;min-height:52px;padding:0 26px}
+.ctab .pill:hover{box-shadow:none;color:var(--ink)}
+.small{font-size:14px;font-weight:700;opacity:.75;text-align:center;max-width:760px;margin:8px auto 0}
+@media (max-width:640px){.hdr{padding:24px 22px}.box{padding:22px 20px}.ctab{padding:28px 22px}}
 </style>
 </head>
 <body>
@@ -43,31 +67,49 @@
   <a class="pill" href="index.html#testers">Become a tester</a>
 </nav>
 
-<main style="max-width:none;padding:0">
-  <div class="log">
-    <div class="paper"><img src="log-preview.jpg" alt="Page one of the free feed and nap log: the day written as a line of music, with totals and tables for feeds and naps" width="935" height="1210"><div class="sticker" aria-hidden="true">Free!</div></div>
+<main class="fl">
+  <header class="box hdr">
     <div class="copy">
-      <p class="kick">Free printable feed and nap log</p>
+      <p class="kick">Free printable · Feed and nap log</p>
       <h1>Print it. Keep it by the bed.</h1>
-      <p class="sub">A paper feed and nap log for the newborn days, before you ever open an app.</p>
+      <p class="sub">A paper feed and nap log for the newborn days, before you ever open an app. There's no wrong way to fill it in.</p>
+    </div>
+    <div class="art"><div class="brand" style="margin:0"><span class="dots" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--coral)"></i></span><b>Tiny Tempo</b></div><svg viewBox="0 0 220 64" width="100%" aria-hidden="true" style="display:block"><path d="M0 10.7H220" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 21.3H220" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 32.0H220" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 42.7H220" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 53.3H220" stroke="#1E1B3A" stroke-opacity=".28"/><rect x="1" y="1" width="218" height="62" rx="6" fill="none" stroke="#1E1B3A" stroke-width="2"/><rect x="10" y="14.9" width="52" height="17.1" rx="8.5" fill="#3550D9" stroke="#1E1B3A" stroke-width="1.5"/><ellipse cx="84" cy="44.8" rx="5.5" ry="4.2" fill="#179A66" stroke="#1E1B3A" stroke-width="1.2"/><path d="M89 44.8V17.1" stroke="#1E1B3A" stroke-width="2"/><rect x="104" y="25.6" width="42" height="17.1" rx="8.5" fill="#E85A2A" stroke="#1E1B3A" stroke-width="1.5"/><ellipse cx="176" cy="44.8" rx="5.5" ry="4.2" fill="#179A66" stroke="#1E1B3A" stroke-width="1.2"/><path d="M181 44.8V17.1" stroke="#1E1B3A" stroke-width="2"/></svg></div>
+  </header>
+
+  <div class="facts"><span>PDF · US Letter</span><span>2 pages</span><span>No email needed</span></div>
+
+  <div class="grid2">
+    <div class="paper"><img src="log-preview.jpg" alt="Page one of the free feed and nap log: the day written as a line of music, with totals and tables for feeds and naps" width="935" height="1210"><div class="sticker" aria-hidden="true">Free!</div></div>
+    <div class="box dl">
+      <h2>One page for the day, one for the week</h2>
+      <p>Write the day as a line of music: a bar for each sleep, a note for each feed. After a few days, your baby's rhythm starts to show.</p>
       <a class="pill big" href="tiny-tempo-feed-and-nap-log.pdf" download>Download the free log</a>
-      <p class="fine">PDF, US Letter, 2 pages. No email needed.</p>
+      <p class="fine">Print as many as you like.</p>
     </div>
   </div>
 
-  <div class="inside">
-    <section><h2>Today's tune</h2><p>The day as a line of music, midnight to midnight. Draw a bar for each sleep and a note for each feed, plus totals and diaper tallies.</p></section>
-    <section><h2>Feeds and naps</h2><p>Times, side or bottle, how much, and how long each nap ran, with room for notes.</p></section>
-    <section><h2>The week's tune</h2><p>Seven days stacked like lines of music, so the rhythm starts to show.</p></section>
+  <h2 class="sect">What's inside</h2>
+  <div class="cards3">
+    <div class="box"><h3><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="8" cy="18" rx="5" ry="4" fill="#179A66"/><path d="M12.5 18V3" stroke="#179A66" stroke-width="2.6" stroke-linecap="round"/></svg> Today's tune</h3><svg viewBox="0 0 300 58" width="100%" aria-hidden="true" style="display:block"><path d="M0 9.7H300" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 19.3H300" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 29.0H300" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 38.7H300" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 48.3H300" stroke="#1E1B3A" stroke-opacity=".28"/><rect x="1" y="1" width="298" height="56" rx="6" fill="none" stroke="#1E1B3A" stroke-width="2"/><rect x="4" y="13.5" width="66" height="15.5" rx="7.7" fill="#3550D9" stroke="#1E1B3A" stroke-width="1.5"/><ellipse cx="76" cy="40.6" rx="5.5" ry="4.2" fill="#179A66" stroke="#1E1B3A" stroke-width="1.2"/><path d="M81 40.6V15.5" stroke="#1E1B3A" stroke-width="2"/><rect x="112" y="23.2" width="28" height="15.5" rx="7.7" fill="#E85A2A" stroke="#1E1B3A" stroke-width="1.5"/><ellipse cx="160" cy="40.6" rx="5.5" ry="4.2" fill="#179A66" stroke="#1E1B3A" stroke-width="1.2"/><path d="M165 40.6V15.5" stroke="#1E1B3A" stroke-width="2"/><rect x="190" y="23.2" width="30" height="15.5" rx="7.7" fill="#E85A2A" stroke="#1E1B3A" stroke-width="1.5"/><ellipse cx="236" cy="40.6" rx="5.5" ry="4.2" fill="#179A66" stroke="#1E1B3A" stroke-width="1.2"/><path d="M241 40.6V15.5" stroke="#1E1B3A" stroke-width="2"/><rect x="262" y="13.5" width="34" height="15.5" rx="7.7" fill="#3550D9" stroke="#1E1B3A" stroke-width="1.5"/></svg><div class="key"><span><i style="background:#3550D9"></i>Night sleep</span><span><i style="background:#E85A2A"></i>Nap</span><span><b>♪</b>Feed</span></div><p>The day as a line of music, midnight to midnight, plus totals and diaper tallies.</p></div>
+    <div class="box"><h3><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="3" rx="1" fill="#179A66"/><path d="M8 7h8l1 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10Z" fill="#179A66"/></svg> Feeds and naps</h3><div class="chips"><span class="chip">L</span><span class="chip">R</span><span class="chip">Bottle</span></div><div class="rows"><i></i><i></i><i></i></div><p>Times, side or bottle, how much, and how long each nap ran, with room for notes.</p></div>
+    <div class="box"><h3><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="#3550D9"/></svg> The week's tune</h3><div><div class="wk"><span class="dayp">Day 1</span><svg viewBox="0 0 240 34" width="100%" aria-hidden="true" style="display:block"><path d="M0 6.8H240" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 13.6H240" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 20.4H240" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 27.2H240" stroke="#1E1B3A" stroke-opacity=".28"/><rect x="1" y="1" width="238" height="32" rx="6" fill="none" stroke="#1E1B3A" stroke-width="2"/><rect x="2" y="9.5" width="56" height="10.9" rx="5.4" fill="#3550D9" stroke="#1E1B3A" stroke-width="1.5"/><rect x="96" y="16.3" width="24" height="10.9" rx="5.4" fill="#E85A2A" stroke="#1E1B3A" stroke-width="1.5"/><rect x="160" y="16.3" width="24" height="10.9" rx="5.4" fill="#E85A2A" stroke="#1E1B3A" stroke-width="1.5"/><rect x="212" y="9.5" width="26" height="10.9" rx="5.4" fill="#3550D9" stroke="#1E1B3A" stroke-width="1.5"/></svg></div><div class="wk"><span class="dayp">Day 2</span><svg viewBox="0 0 240 34" width="100%" aria-hidden="true" style="display:block"><path d="M0 6.8H240" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 13.6H240" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 20.4H240" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 27.2H240" stroke="#1E1B3A" stroke-opacity=".28"/><rect x="1" y="1" width="238" height="32" rx="6" fill="none" stroke="#1E1B3A" stroke-width="2"/><rect x="2" y="9.5" width="60" height="10.9" rx="5.4" fill="#3550D9" stroke="#1E1B3A" stroke-width="1.5"/><rect x="98" y="16.3" width="26" height="10.9" rx="5.4" fill="#E85A2A" stroke="#1E1B3A" stroke-width="1.5"/><rect x="166" y="16.3" width="20" height="10.9" rx="5.4" fill="#E85A2A" stroke="#1E1B3A" stroke-width="1.5"/><rect x="208" y="9.5" width="30" height="10.9" rx="5.4" fill="#3550D9" stroke="#1E1B3A" stroke-width="1.5"/></svg></div><div class="wk"><span class="dayp">Day 3</span><svg viewBox="0 0 240 34" width="100%" aria-hidden="true" style="display:block"><path d="M0 6.8H240" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 13.6H240" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 20.4H240" stroke="#1E1B3A" stroke-opacity=".28"/><path d="M0 27.2H240" stroke="#1E1B3A" stroke-opacity=".28"/><rect x="1" y="1" width="238" height="32" rx="6" fill="none" stroke="#1E1B3A" stroke-width="2"/><rect x="2" y="9.5" width="64" height="10.9" rx="5.4" fill="#3550D9" stroke="#1E1B3A" stroke-width="1.5"/><rect x="100" y="16.3" width="28" height="10.9" rx="5.4" fill="#E85A2A" stroke="#1E1B3A" stroke-width="1.5"/><rect x="170" y="16.3" width="20" height="10.9" rx="5.4" fill="#E85A2A" stroke="#1E1B3A" stroke-width="1.5"/><rect x="206" y="9.5" width="32" height="10.9" rx="5.4" fill="#3550D9" stroke="#1E1B3A" stroke-width="1.5"/></svg></div></div><p>Seven days stacked like lines of music, so the rhythm starts to show.</p></div>
   </div>
 
-  <div class="cta">
-    <h2>Ready for the app version?</h2>
-    <p>Tiny Tempo does the same on iPhone and Apple Watch, and shows how the rest of the day is likely to go. Testing opens to new families in January.</p>
+  <h2 class="sect">What to listen for after a week</h2>
+  <div class="looks">
+    <div class="look"><h3><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#E85A2A" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2" fill="#E85A2A"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg> When naps start</h3><p>Do naps begin around the same clock times, or a set time after waking?</p></div>
+    <div class="look"><h3><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="#3550D9"/></svg> The longest sleep</h3><p>Where does the longest stretch fall, and is it slowly getting longer?</p></div>
+    <div class="look"><h3><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="3" rx="1" fill="#179A66"/><path d="M8 7h8l1 3v10a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V10Z" fill="#179A66"/></svg> Feed clusters</h3><p>Many babies feed more often in the evening. When does yours?</p></div>
+    <div class="look"><h3><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="#1E1B3A" stroke-width="2.2"><path d="M2 12s3.5-6.5 10-6.5S22 12 22 12s-3.5 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="3" fill="#1E1B3A"/></svg> Awake stretches</h3><p>How long is your baby awake before getting sleepy again?</p></div>
+  </div>
+
+  <div class="ctab">
+    <div><h2>Ready for the app version?</h2><p>Tiny Tempo does the same on iPhone and Apple Watch, and shows how the rest of the day is likely to go. Testing opens to new families in January.</p></div>
     <a class="pill" href="index.html#testers">Join the tester list</a>
   </div>
 
-  <p class="small">Print as many as you like and share it with other parents. The log is a tracking aid, not medical advice. If you're worried about your baby, call your pediatrician, or your local emergency number in an emergency.</p>
+  <p class="small">Share it with other parents. The log is a tracking aid, not medical advice. If you're worried about your baby, call your pediatrician, or your local emergency number in an emergency.</p>
 </main>
 <footer>© 2026 Gray Rhode LLC, small, careful apps for families · <a href="mailto:support@grayrhode.com">support@grayrhode.com</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></footer>
 </body>
