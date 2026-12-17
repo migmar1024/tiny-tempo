@@ -2,19 +2,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="p:domain_verify" content="5ede0d539582c80c7a1a404f81c814a1"/>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Tiny Tempo">
-<meta property="og:url" content="https://grayrhode.com/">
+<meta property="og:url" content="https://tinytempo.app/">
 <meta property="og:title" content="Tiny Tempo: feed and nap tracker for iPhone and Apple Watch">
 <meta property="og:description" content="Know when your baby's next nap is likely. Made by two parents. Get the free printable log and join the free tester list.">
-<meta property="og:image" content="https://grayrhode.com/og-home.jpg">
+<meta property="og:image" content="https://tinytempo.app/og-home.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Tiny Tempo on iPhone, showing today's tune and the next nap window">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://grayrhode.com/">
+<link rel="canonical" href="https://tinytempo.app/">
 <title>Tiny Tempo: feed and nap tracker for iPhone and Apple Watch</title>
 <meta name="description" content="Tiny Tempo is a feed and nap tracker for iPhone and Apple Watch, made by two parents. Get the free printable log and help test the app early.">
 <meta name="color-scheme" content="light">
@@ -164,7 +163,7 @@ footer{background:var(--butter);padding:36px 24px;text-align:center;font-weight:
 </style>
 </head>
 <body>
-<p class="preview" id="demo" hidden>Preview: sign-ups only go through on grayrhode.com, so this form saves and sends nothing here.</p>
+<p class="preview" id="demo" hidden>Preview: sign-ups only go through on tinytempo.app, so this form saves and sends nothing here.</p>
 
 <div class="ticker f"><span>♪ Free printable feed and nap log</span><span>♪ Tester spots open in January</span><span>♪ Finish two weeks of logging, get a year free</span></div>
 
@@ -330,14 +329,14 @@ footer{background:var(--butter);padding:36px 24px;text-align:center;font-weight:
 </section>
 </main>
 
-<footer>© 2026 Gray Rhode LLC, small, careful apps for families · <a href="mailto:support@grayrhode.com">support@grayrhode.com</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></footer>
+<footer>© 2026 <a href="https://grayrhode.com">Gray Rhode LLC</a>, small, careful apps for families · <a href="mailto:support@grayrhode.com">support@grayrhode.com</a> · <a href="support.html">Support</a> · <a href="privacy.html">Privacy</a></footer>
 <script>
 {
 // Formspree form "Tiny Tempo testers": each sign-up is emailed to support@grayrhode.com.
-// Sign-ups are only sent from grayrhode.com itself; anywhere else (a local copy or a preview)
+// Sign-ups are only sent from tinytempo.app itself; anywhere else (a local copy or a preview)
 // the form checks the fields but saves and sends nothing.
 const FORMSPREE_ID='mbgyynvz';
-const FORM_ENDPOINT=/(^|\.)grayrhode\.com$/.test(location.hostname)?'https://formspree.io/f/'+FORMSPREE_ID:'';
+const FORM_ENDPOINT=/(^|\.)tinytempo\.app$/.test(location.hostname)?'https://formspree.io/f/'+FORMSPREE_ID:'';
 
 const $=id=>document.getElementById(id);
 const f=$('f'),err=$('err'),go=$('go');
@@ -351,7 +350,7 @@ f.addEventListener('submit',async e=>{
  if($('website').value)return;
  if(!FORM_ENDPOINT){
   $('doneh').textContent='Preview only: nothing was sent';
-  $('donep').textContent='Sign-ups only go through on grayrhode.com, so the details above were not saved.';
+  $('donep').textContent='Sign-ups only go through on tinytempo.app, so the details above were not saved.';
   f.classList.add('sent');return;
  }
  go.disabled=true;go.textContent='Sending…';
